@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Verdant Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">V</span><div><b>VERDANT</b><small>ADVENTURE CLUB</small></div></div>
+      <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+    </header>
+
+    <section id="world" class="world">
+      <div class="hud">
+        <div class="badge"><span class="badge-dot"></span><span id="location">SUNBURST TOWN</span></div>
+        <div class="coins">◉ <b id="coins">1,240</b></div>
+      </div>
+
+      <canvas id="game" width="960" height="540"></canvas>
+
+      <div id="dialog" class="dialog hidden">
+        <div class="portrait"><canvas id="portrait" width="128" height="128"></canvas></div>
+        <div class="dialog-copy"><div id="speaker" class="speaker">RANGER MAYA</div><p id="dialogText"></p></div>
+        <button id="nextBtn" class="next-btn">›</button>
+      </div>
+
+      <div id="battle" class="battle hidden">
+        <div class="battle-bg"></div>
+        <div class="enemy-info"><div class="info-name">CINDRA <span>Lv. 8</span></div><div class="hp-track"><i id="enemyHp"></i></div></div>
+        <canvas id="enemySprite" class="enemy-sprite" width="360" height="360"></canvas>
+        <canvas id="heroSprite" class="hero-sprite" width="360" height="360"></canvas>
+        <div class="player-info"><div class="info-name">FLORIZARD <span>Lv. 12</span></div><div class="hp-track"><i id="playerHp"></i></div><small id="hpText">64 / 64 HP</small></div>
+        <div class="battle-menu">
+          <div id="battleLog">A wild Cindra appeared!</div>
+          <div class="moves">
+            <button class="move primary" data-move="0"><b>VINE SLASH</b><small>Grass · 12</small></button>
+            <button class="move" data-move="1"><b>EMBER FANG</b><small>Fire · 8</small></button>
+            <button class="move" data-move="2"><b>QUICK STEP</b><small>Speed · 5</small></button>
+            <button class="move danger" id="runBtn"><b>RETREAT</b><small>Leave battle</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="party" class="party hidden">
+        <button class="close" id="closeParty">×</button>
+        <h2>YOUR TEAM</h2>
+        <div class="team-card"><canvas id="teamSprite" width="180" height="180"></canvas><div><small>Lv. 12</small><h3>FLORIZARD</h3><div class="hp-track"><i style="width:100%"></i></div><p>64 / 64 HP</p></div></div>
+        <div class="team-card dim"><canvas id="eggSprite" width="180" height="180"></canvas><div><small>Lv. 5</small><h3>MOSSBIT</h3><div class="hp-track"><i style="width:72%"></i></div><p>32 / 44 HP</p></div></div>
+      </div>
+    </section>
+
+    <nav class="controls">
+      <div class="dpad"><button class="up" data-key="ArrowUp">▲</button><button class="left" data-key="ArrowLeft">◀</button><button class="right" data-key="ArrowRight">▶</button><button class="down" data-key="ArrowDown">▼</button></div>
+      <div class="action"><button id="bBtn" class="round">B</button><button id="aBtn" class="round a">A</button></div>
+    </nav>
+  </main>
+<script src="game.js"></script>
+</body>
+</html>
